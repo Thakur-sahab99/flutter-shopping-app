@@ -1,0 +1,21 @@
+const express = require('express');
+const router = express.Router();
+const { getWishlist, addToWishlist, removeFromWishlist } = require('../controllers/wishlistController');
+const auth = require('../middleware/auth');
+
+// @route   GET api/wishlist
+// @desc    Get user's wishlist
+// @access  Private
+router.get('/', auth, getWishlist);
+
+// @route   POST api/wishlist
+// @desc    Add item to wishlist
+// @access  Private
+router.post('/', auth, addToWishlist);
+
+// @route   DELETE api/wishlist/:productId
+// @desc    Remove item from wishlist
+// @access  Private
+router.delete('/:productId', auth, removeFromWishlist);
+
+module.exports = router;
